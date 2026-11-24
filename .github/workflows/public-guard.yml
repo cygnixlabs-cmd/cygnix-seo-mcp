@@ -1,0 +1,75 @@
+name: public-guard
+# Keeps this PUBLIC repo a thin client + free local tools only.
+# Uses the gitleaks OSS binary (checksum-pinned). The official
+# gitleaks-action requires a license for GitHub organizations, so it is not used.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    env:
+      # Pin version + linux_x64 tarball SHA-256 (from the release checksums file).
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks (OSS binary, checksum-pinned)
+        run: |
+          curl -sSfL -o gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gl.tgz" | sha256sum -c -
+          tar xzf gl.tgz gitleaks && rm gl.tgz && ./gitleaks version
+      - name: Scan history reachable from this commit
+        run: ./gitleaks git . --config .gitleaks.toml --log-opts="--full-history HEAD" --redact --verbose --exit-code 1
+
+  path-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch comparison ref
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --no-tags origin "${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            BEFORE="${{ github.event.before }}"
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+              git fetch --no-tags origin "$BEFORE" || true
+            fi
+          fi
+      - name: Hosted/paid path and marker guard
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            scripts/public-guard.sh "origin/${{ github.base_ref }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            BEFORE="${{ github.event.before }}"
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+              scripts/public-guard.sh "$BEFORE"
+            else
+              scripts/public-guard.sh
+            fi
+          else
+            scripts/public-guard.sh
+          fi
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: npm tarball matches committed allowlist
+        run: node scripts/check-pack-allowlist.mjs
