@@ -27,7 +27,7 @@
     "ai-seo",
     "cygnix"
   ],
-  "author": "Cygnix Labs <info@cygnixlabs.com>",
+  "author": "Cygnix Labs <sales@cygnixlabs.com>",
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.1",
