@@ -1,6 +1,6 @@
 # Cygnix SEO MCP: free SEO tools for Claude, Cursor & any MCP client
 
-## ⚡ Hosted plan: no install, 31 tools, free forever
+## ⚡ Hosted plan: no install, 41 tools, free forever
 
 **[→ Get a free API key](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=hero_cta#signup)**: 50 tool calls a week, free forever, no card (resets Monday 00:00 UTC).
 

@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.cygnixlabs-cmd/cygnix-seo-mcp",
   "title": "Cygnix SEO",
-  "description": "SEO + AEO: 31 hosted tools, Search Console rolling out; keywords, briefs. Local or hosted.",
+  "description": "SEO + AEO: hosted (free: 50 calls/week) or local. Keywords, briefs, Search Console.",
   "repository": {
     "url": "https://github.com/cygnixlabs-cmd/cygnix-seo-mcp",
     "source": "github"
