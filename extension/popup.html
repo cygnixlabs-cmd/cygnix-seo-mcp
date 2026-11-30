@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cygnix SEO + AEO Check</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <img src="icons/icon-32.png" width="24" height="24" alt="">
+    <div class="brand"><b>Cygnix</b> SEO + AEO Check</div>
+  </header>
+
+  <main>
+    <section id="status" class="status" role="status">Checking this page…</section>
+
+    <section id="summary" class="summary" hidden>
+      <div class="score"><span id="score">0</span><small>/100</small></div>
+      <div class="meta">
+        <div id="page-url" class="url"></div>
+        <div id="counts" class="counts"></div>
+      </div>
+    </section>
+
+    <section id="results" hidden>
+      <h2>SEO</h2>
+      <ul id="seo-list" class="checks"></ul>
+      <h2>AEO (answer engines)</h2>
+      <ul id="aeo-list" class="checks"></ul>
+      <p class="note">These checks run in your browser. Nothing is sent to Cygnix unless you run a Deeper check below.</p>
+      <button id="copy" type="button" class="ghost">Copy results</button>
+    </section>
+
+    <section id="deeper" class="deeper" hidden>
+      <h2>Deeper check <small>(optional, uses 1 call of your Cygnix plan)</small></h2>
+      <div id="key-form">
+        <label for="api-key">Your Cygnix API key</label>
+        <div class="row">
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="cyg_live_…">
+          <button id="save-key" type="button">Save</button>
+        </div>
+        <p class="note">Stored only in this browser (chrome.storage.local), never synced. Sent only to mcp.cygnixlabs.com when you press Run.
+          <a id="free-key" target="_blank" rel="noopener">Get a free key</a> (50 calls a week).</p>
+      </div>
+      <div id="key-set" hidden>
+        <div class="row">
+          <select id="tool"></select>
+          <button id="run-deeper" type="button">Run</button>
+        </div>
+        <p class="note">Key saved in this browser. <button id="forget-key" type="button" class="link">Forget key</button></p>
+      </div>
+      <div id="deeper-status" class="status small" role="status" hidden></div>
+      <pre id="deeper-output" class="output" hidden></pre>
+      <div id="upsell" class="upsell" hidden>
+        <p>Need more calls? Paid plans: Starter $15/mo, Pro $39/mo, Agency $99/mo.</p>
+        <div class="row"><a id="pricing" class="btn" target="_blank" rel="noopener">See plans</a><a id="account" class="btn ghost" target="_blank" rel="noopener">Your account</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a id="privacy" target="_blank" rel="noopener">Privacy</a> ·
+    <a id="home" target="_blank" rel="noopener">mcp.cygnixlabs.com</a>
+  </footer>
+</body>
+</html>

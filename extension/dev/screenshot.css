@@ -1,0 +1,7 @@
+html,body{margin:0;width:1280px;height:800px;overflow:hidden;background:#dfe3e8;font:13px system-ui,sans-serif}
+.chrome-bar{height:40px;background:#f1f3f4;border-bottom:1px solid #ccc;display:flex;align-items:center;gap:6px;padding:0 12px}
+.dot{width:12px;height:12px;border-radius:50%;background:#c9cdd2}
+.omni{margin-left:16px;flex:1;background:#fff;border-radius:16px;padding:6px 14px;color:#555}
+.stage{position:relative;height:760px}
+.page{position:absolute;left:0;top:0;width:1280px;height:760px;border:0;background:#fff}
+.popup{position:absolute;right:16px;top:4px;width:400px;height:740px;border:0;border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.35);background:#040C19}

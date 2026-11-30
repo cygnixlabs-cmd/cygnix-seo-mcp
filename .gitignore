@@ -2,3 +2,5 @@ node_modules
 dist
 *.log
 .npmrc
+extension/dist-zip
+extension/dev-out
