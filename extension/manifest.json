@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Cygnix SEO + AEO Check",
+  "short_name": "Cygnix SEO",
+  "version": "0.1.0",
+  "description": "Quick on-page SEO and AEO (answer engine) check of the current tab. Runs locally; optional deeper check with your own Cygnix key.",
+  "homepage_url": "https://mcp.cygnixlabs.com/",
+  "minimum_chrome_version": "102",
+  "action": {
+    "default_title": "Check this page (SEO + AEO)",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://mcp.cygnixlabs.com/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

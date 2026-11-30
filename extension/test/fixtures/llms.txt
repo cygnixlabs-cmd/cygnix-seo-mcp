@@ -1,0 +1,2 @@
+# Sample Bakery
+> Test llms.txt for the Cygnix extension fixture.
