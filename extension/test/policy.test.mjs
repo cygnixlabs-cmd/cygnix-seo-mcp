@@ -71,7 +71,7 @@ test("no remote code, eval or inline script in shipped files", () => {
     if (ext === ".js") {
       for (const m of src.matchAll(/https?:\/\/[^\s"'`)]+/g)) {
         const host = new URL(m[0]).hostname;
-        assert.ok(["mcp.cygnixlabs.com", "schema.org", "platform.openai.com"].includes(host) || /^https?:\/\/\$\{/.test(m[0]),
+        assert.ok(["mcp.cygnixlabs.com", "skills.cygnixlabs.com", "schema.org", "platform.openai.com"].includes(host) || /^https?:\/\/\$\{/.test(m[0]),
           `${f}: unexpected URL ${m[0]}`);
       }
     }

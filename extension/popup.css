@@ -33,3 +33,4 @@ label { display:block; margin-bottom:4px; color:var(--muted); }
 .output { white-space:pre-wrap; word-break:break-word; max-height:260px; overflow:auto; background:#06111f; border-radius:6px; padding:8px; font:12px/1.4 ui-monospace, Menlo, Consolas, monospace; }
 .upsell { margin-top:8px; }
 .foot { padding:8px 12px 12px; color:var(--muted); font-size:11px; }
+.foot a { white-space: nowrap; }

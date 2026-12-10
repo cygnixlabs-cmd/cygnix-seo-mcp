@@ -29,15 +29,32 @@ const problems = [];
 
 // 1) Load the real unpacked extension and open its popup page.
 const extId = [...createHash("sha256").update(root).digest("hex").slice(0, 32)].map((c) => String.fromCharCode(97 + parseInt(c, 16))).join("");
-const ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), "cext-")), {
-  executablePath: exe, headless: true, channel: "chromium",
-  args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`],
-});
-const p1 = await ctx.newPage();
+const launchOpts = { executablePath: exe, headless: true };
+let ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), "cext-")),
+  { ...launchOpts, args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`] });
+let p1 = await ctx.newPage();
 const logs = [];
-p1.on("console", (m) => { if (m.type() === "error") logs.push(m.text()); });
+p1.on("response", (r) => { if (r.status() >= 400) logs.push(r.status() + " " + r.url()); });
 p1.on("pageerror", (e) => logs.push(String(e)));
-await p1.goto(`chrome-extension://${extId}/popup.html`);
+try {
+  await p1.goto(`chrome-extension://${extId}/popup.html`);
+} catch (e) {
+  // Branded Google Chrome blocks --load-extension; fall back to a plain context and
+  // load the popup over the local http server (same files, chrome object stubbed below).
+  console.log("extension page blocked by the browser (" + String(e.message).split("\n")[0] + "); using local http fallback");
+  await ctx.close();
+  ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), "cext-")), launchOpts);
+  p1 = await ctx.newPage();
+  p1.on("response", (r) => { if (r.status() >= 400) logs.push(r.status() + " " + r.url()); });
+  p1.on("pageerror", (e) => logs.push(String(e)));
+  await p1.addInitScript(() => {
+    const stub = { tabs: { query: async () => [{ id: 1, url: "chrome://extensions" }] },
+      scripting: { executeScript: async () => [] },
+      storage: { local: { get: async () => ({}), set: async () => {}, remove: async () => {} } } };
+    Object.defineProperty(window, "chrome", { value: stub, configurable: true, writable: true });
+  });
+  await p1.goto(`${BASE}/popup.html`);
+}
 await p1.waitForTimeout(800);
 const status = await p1.textContent("#status");
 console.log("extension popup loaded, status:", JSON.stringify(status), "errors:", logs);

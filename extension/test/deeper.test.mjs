@@ -10,10 +10,24 @@ const KEY = "cyg_live_testtest";
 const headers = (o = {}) => new Map(Object.entries(o).map(([k, v]) => [k, v]));
 const H = (o) => ({ get: (k) => headers(o).get(k) ?? null });
 
-test("endpoint and links point only at mcp.cygnixlabs.com", () => {
+test("endpoint and links point only at Cygnix hosts", () => {
   assert.equal(MCP_ENDPOINT, "https://mcp.cygnixlabs.com/mcp");
-  for (const url of Object.values(LINKS)) assert.equal(new URL(url).origin, "https://mcp.cygnixlabs.com");
+  for (const [k, url] of Object.entries(LINKS)) assert.ok(["https://mcp.cygnixlabs.com", "https://skills.cygnixlabs.com"].includes(new URL(url).origin), k);
   assert.equal(LINKS.privacy, "https://mcp.cygnixlabs.com/privacy");
+});
+
+test("skills and $99 audit links point at skills.cygnixlabs.com", () => {
+  assert.equal(new URL(LINKS.skills).origin, "https://skills.cygnixlabs.com");
+  assert.equal(new URL(LINKS.audit).origin + new URL(LINKS.audit).pathname, "https://skills.cygnixlabs.com/pricing.html");
+  assert.equal(new URL(LINKS.audit).hash, "#oneoff");
+});
+
+test("live v1.4.3 HTTP 401 body (string error code, not JSON-RPC)", () => {
+  const r = interpretDeeperResponse(401, H({}), { error: { code: "unauthorized", message: "Missing or invalid API key." } });
+  assert.equal(r.kind, "auth");
+  const r2 = interpretDeeperResponse(503, H({}), { error: { code: "unavailable", message: "Try later" } });
+  assert.equal(r2.kind, "error");
+  assert.equal(r2.text, "Try later");
 });
 
 test("key format validation", () => {

@@ -12,6 +12,8 @@ export const LINKS = Object.freeze({
   pricing: `${API_BASE}/?${UTM}&utm_content=pricing#pricing`,
   upgrade: `${API_BASE}/checkout?${UTM}&utm_content=upgrade`,
   account: `${API_BASE}/account?${UTM}&utm_content=account`,
+  skills: `https://skills.cygnixlabs.com/?${UTM}&utm_content=skills`,
+  audit: `https://skills.cygnixlabs.com/pricing.html?${UTM}&utm_content=audit_99#oneoff`,
   privacy: `${API_BASE}/privacy`,
 });
 
@@ -91,6 +93,12 @@ export function interpretDeeperResponse(status, headers, body) {
   const msg = Array.isArray(body) ? body[0] : body;
   if (!msg || typeof msg !== "object") {
     return { kind: "error", text: `Unexpected response (HTTP ${status}).`, quota, upsell: false };
+  }
+  // Non-JSON-RPC error body used by the server for HTTP errors, e.g.
+  // { "error": { "code": "unauthorized", "message": "..." } } with HTTP 401.
+  if (msg.error && typeof msg.error === "object" && typeof msg.error.code === "string") {
+    if (msg.error.code === "unauthorized") return { kind: "auth", text: "The key was not accepted. Check it on your account page, or get a free key.", quota, upsell: false };
+    return { kind: "error", text: String(msg.error.message || msg.error.code), quota, upsell: false };
   }
   if (msg.error) {
     const code = msg.error.code;

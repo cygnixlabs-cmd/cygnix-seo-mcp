@@ -102,6 +102,8 @@ function wireLinks() {
   $("account").href = LINKS.account;
   $("privacy").href = LINKS.privacy;
   $("home").href = LINKS.pricing.replace("#pricing", "");
+  $("skills").href = LINKS.skills;
+  $("audit").href = LINKS.audit;
   const sel = $("tool");
   for (const [name, label] of Object.entries(DEEPER_TOOLS)) {
     const o = document.createElement("option");

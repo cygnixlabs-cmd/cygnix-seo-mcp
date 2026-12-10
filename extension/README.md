@@ -26,6 +26,12 @@ to `POST https://mcp.cygnixlabs.com/mcp` with `Authorization: Bearer <key>`. Eac
 1 call. The key is kept in `chrome.storage.local` on this device only (never `storage.sync`)
 and is sent only to mcp.cygnixlabs.com when you press Run.
 
+## Links in the popup
+Footer: Privacy, mcp.cygnixlabs.com, Cygnix skills (https://skills.cygnixlabs.com) and the
+$99 SEO + AI-search audit (https://skills.cygnixlabs.com/pricing.html#oneoff, the same target the
+mcp.cygnixlabs.com homepage uses). Prices and limits as shown on mcp.cygnixlabs.com v1.4.3
+(10 Dec 2026): 43 tools; Free 50 calls a week; Starter $15, Pro $39, Agency $99 per month.
+
 ## Permissions
 `activeTab`, `scripting`, `storage`; host permission `https://mcp.cygnixlabs.com/*` only.
 No `<all_urls>`, no content scripts, no background worker, no remote code, strict CSP.
