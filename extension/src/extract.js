@@ -65,6 +65,7 @@ export async function extractPageSnapshot(options) {
   const canonicalEl = doc.querySelector('link[rel~="canonical" i]');
   const snapshot = {
     url: location.href,
+    contentType: clean(doc.contentType || ""),
     lang: clean(doc.documentElement.getAttribute("lang")),
     title: clean(doc.title),
     metaDescription: meta('meta[name="description" i]'),
@@ -100,9 +101,9 @@ export async function extractPageSnapshot(options) {
       const looksHtml = /text\/html/.test(type) || /^\s*<(!doctype|html)/i.test(body);
       snapshot.llmsTxt = res.ok && !looksHtml && body.trim().length > 0
         ? { status: "found", bytes: body.length, firstLine: clean(body.split("\n")[0]).slice(0, 120) }
-        : { status: "missing", httpStatus: res.status, reason: looksHtml ? "returned an HTML page" : "" };
+        : { status: "missing", httpStatus: res.status, reason: res.ok && looksHtml ? "the server returned an HTML page instead of a text file" : "" };
     } catch (e) {
-      snapshot.llmsTxt = { status: "skipped", reason: "blocked by the page or network (" + clean(e && e.name) + ")" };
+      snapshot.llmsTxt = { status: "skipped", reason: e && e.name === "AbortError" ? "the request took longer than 4 seconds" : "blocked by the page or network (" + clean(e && e.name) + ")" };
     }
   }
   return snapshot;

@@ -12,6 +12,7 @@ export const LINKS = Object.freeze({
   pricing: `${API_BASE}/?${UTM}&utm_content=pricing#pricing`,
   upgrade: `${API_BASE}/checkout?${UTM}&utm_content=upgrade`,
   account: `${API_BASE}/account?${UTM}&utm_content=account`,
+  home: `${API_BASE}/?${UTM}&utm_content=home`,
   skills: `https://skills.cygnixlabs.com/?${UTM}&utm_content=skills`,
   audit: `https://skills.cygnixlabs.com/pricing.html?${UTM}&utm_content=audit_99#oneoff`,
   privacy: `${API_BASE}/privacy`,

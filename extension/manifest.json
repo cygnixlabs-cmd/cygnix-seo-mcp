@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Cygnix SEO + AEO Check",
   "short_name": "Cygnix SEO",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Quick on-page SEO and AEO (answer engine) check of the current tab. Runs locally; optional deeper check with your own Cygnix key.",
   "homepage_url": "https://mcp.cygnixlabs.com/",
   "minimum_chrome_version": "102",

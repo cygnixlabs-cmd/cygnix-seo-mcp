@@ -11,6 +11,7 @@ function setStatus(el, text, isError = false) {
   el.hidden = false;
   el.textContent = text;
   el.classList.toggle("error", isError);
+  el.classList.remove("notice");
 }
 
 function renderList(listEl, items) {
@@ -87,8 +88,16 @@ async function runLocalCheck() {
     });
     const snap = injection && injection.result;
     if (!snap) throw new Error("no result");
+    if (snap.contentType && !/html/i.test(snap.contentType)) {
+      setStatus($("status"), `This tab isn't an HTML web page (it's ${snap.contentType.split(";")[0]}), so there's nothing to check. Open a normal web page and click the icon again.`, true);
+      return;
+    }
     lastReport = evaluate(snap);
     renderReport(snap.url || tab.url, lastReport);
+    if (!snap.title && snap.wordCount < 20 && !snap.headings.length) {
+      setStatus($("status"), "Heads-up: this page has almost no content in the browser yet. It may still be loading, need a login, or be showing a bot check. Reload it and check again.");
+      $("status").classList.add("notice");
+    }
   } catch (e) {
     setStatus($("status"), "This page can't be checked (browser pages, the Chrome Web Store and some built-in viewers are off-limits to extensions).", true);
     return;
@@ -101,7 +110,7 @@ function wireLinks() {
   $("pricing").href = LINKS.pricing;
   $("account").href = LINKS.account;
   $("privacy").href = LINKS.privacy;
-  $("home").href = LINKS.pricing.replace("#pricing", "");
+  $("home").href = LINKS.home;
   $("skills").href = LINKS.skills;
   $("audit").href = LINKS.audit;
   const sel = $("tool");
@@ -139,6 +148,7 @@ function wireActions() {
 
   $("forget-key").addEventListener("click", async () => {
     await chrome.storage.local.remove(KEY_NAME);
+    $("deeper-status").hidden = true;
     $("deeper-output").hidden = true;
     $("upsell").hidden = true;
     await showKeyState();

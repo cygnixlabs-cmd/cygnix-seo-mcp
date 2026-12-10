@@ -1,5 +1,6 @@
 :root { --bg:#040C19; --panel:#0b1a2e; --ink:#e8f4ff; --muted:#9db3c8; --accent:#00A8F0; --pass:#2ecc71; --warn:#f5b041; --fail:#ff5c5c; --info:#7ad8ff; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin:0; width:400px; min-height:200px; font:13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
 a { color:var(--info); }
 .bar { display:flex; align-items:center; gap:8px; padding:10px 12px; border-bottom:1px solid #12304f; }
@@ -34,3 +35,4 @@ label { display:block; margin-bottom:4px; color:var(--muted); }
 .upsell { margin-top:8px; }
 .foot { padding:8px 12px 12px; color:var(--muted); font-size:11px; }
 .foot a { white-space: nowrap; }
+.status.notice { color:var(--warn); margin-bottom:8px; }

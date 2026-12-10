@@ -14,6 +14,7 @@ test("endpoint and links point only at Cygnix hosts", () => {
   assert.equal(MCP_ENDPOINT, "https://mcp.cygnixlabs.com/mcp");
   for (const [k, url] of Object.entries(LINKS)) assert.ok(["https://mcp.cygnixlabs.com", "https://skills.cygnixlabs.com"].includes(new URL(url).origin), k);
   assert.equal(LINKS.privacy, "https://mcp.cygnixlabs.com/privacy");
+  assert.equal(new URL(LINKS.home).searchParams.get("utm_content"), "home");
 });
 
 test("skills and $99 audit links point at skills.cygnixlabs.com", () => {
