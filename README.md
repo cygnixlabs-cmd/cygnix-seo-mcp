@@ -1,49 +1,59 @@
-# Cygnix SEO MCP: free SEO tools for Claude, Cursor & any MCP client
+# Cygnix: let AI do your SEO & AEO for you
 
-## ⚡ Hosted plan: no install, 41 tools, free forever
+**Connect Cygnix to Claude or ChatGPT, ask in plain English, and get your site's score, the top fixes and ready-to-paste code.** Built for freelancers and brand owners who want to do their own SEO and AI-search (AEO) work without an agency or a Semrush seat.
 
-**[→ Get a free API key](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=hero_cta#signup)**: 50 tool calls a week, free forever, no card (resets Monday 00:00 UTC).
+[![cygnixlabs-cmd/cygnix-seo-mcp MCP server](https://glama.ai/mcp/servers/cygnixlabs-cmd/cygnix-seo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/cygnixlabs-cmd/cygnix-seo-mcp) [![npm](https://img.shields.io/npm/v/cygnix-seo-mcp)](https://www.npmjs.com/package/cygnix-seo-mcp) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-<!-- GIF PLACEHOLDER: replace with a 30-second screen recording (sign up → paste URL in Claude → first tool result).
-     Suggested file: docs/media/30-second-install.gif (keep under ~5 MB). Remove this comment once the GIF is added. -->
-> 📽️ *30-second install GIF goes here (placeholder; recording not made yet).*
+**[→ Start free](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=hero_cta#signup)**: 50 tool calls a week, free forever, no card.
 
-### 30-second install
-1. **Get a key** (10 s): enter your email at [mcp.cygnixlabs.com/#signup](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=install_step1#signup). No card.
-2. **Add one URL** (15 s) in your client:
-   ```
-   https://mcp.cygnixlabs.com/mcp
-   ```
-   - **Claude** (claude.ai / Desktop): Customize → Connectors → + Add → Add custom connector → paste the URL → Sign in now, approve with your key. [Step-by-step](https://mcp.cygnixlabs.com/setup/claude?utm_source=github&utm_medium=readme&utm_content=setup_claude)
-   - **ChatGPT** (developer mode): ChatGPT Plugins → + → Add custom MCP server → paste the URL, Authentication: OAuth → approve with your key. [Step-by-step](https://mcp.cygnixlabs.com/setup/chatgpt?utm_source=github&utm_medium=readme&utm_content=setup_chatgpt)
-   - **Cursor**: one-click install and `mcp.json` snippet. [Step-by-step](https://mcp.cygnixlabs.com/setup/cursor?utm_source=github&utm_medium=readme&utm_content=setup_cursor)
-   - **Cline**: `cline_mcp_settings.json` snippet. [Step-by-step](https://mcp.cygnixlabs.com/setup/cline?utm_source=github&utm_medium=readme&utm_content=setup_cline)
-   - **Claude Code**: `claude mcp add --transport http cygnix-seo https://mcp.cygnixlabs.com/mcp --header "Authorization: Bearer cyg_live_YOUR_KEY"`
-3. **Ask** (5 s): *"Check whether example.com is ready for AI search."*
+## See what you get
 
-All setup guides in one place: [mcp.cygnixlabs.com/setup](https://mcp.cygnixlabs.com/setup?utm_source=github&utm_medium=readme&utm_content=setup_all) (also as [Markdown](https://mcp.cygnixlabs.com/setup.md?utm_source=github&utm_medium=readme&utm_content=setup_md) for agents).
+We ran Cygnix on our own service site, skills.cygnixlabs.com, on 14 Dec 2026. These are the real results:
 
-| Plan | Price | Tool calls |
-|---|---|---|
-| Free | $0, forever | 50 / week |
-| Starter | $15/mo | 5,000 / month |
-| Pro | $39/mo | 25,000 / month |
-| Agency | $99/mo | 100,000 / month + white-label PDF reports |
-| Top-up 500 calls | $5 one-time | 500 calls, never expire, used after plan calls run out |
-| Top-up 2,000 calls | $15 one-time | 2,000 calls, never expire, used after plan calls run out |
-| Top-up 6,000 calls | $39 one-time | 6,000 calls, never expire, used after plan calls run out |
-| Fix-5 Pack | $19 one-time | Top 5 fixes, re-audit and a before/after report, one site |
+| Check | Result |
+|---|---|
+| On-page SEO score (4 pages) | 85/100 |
+| AI-search (AEO) readiness | 98/100 |
+| llms.txt format | 85/100 |
+| AI crawlers (ChatGPT, Claude, Perplexity, Google, Bing) | All allowed |
+| Google AI Mode / AI Overviews | Likely eligible |
+| Top fixes found | Titles and meta descriptions too long on 4 of 4 pages, 6 images with no alt text, 8 llms.txt lines in the wrong format |
 
-**Founding 100:** the first 100 paid subscribers keep their monthly price for as long as they stay subscribed. The live seat count is on the [pricing page](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=pricing_founding#pricing).
+**📄 [Open the full sample report (PDF)](docs/sample-report/cygnix-sample-audit-skills-cygnixlabs-2026-12-14.pdf)**: scores, plain-English fixes and ready-to-paste code.
 
-The hosted server includes these 5 tools plus AI-search (AEO) readiness, llms.txt checks, on-page and technical SEO, Core Web Vitals, Google algorithm updates and Search Console tools (Search Console connect is rolling out; the Google consent screen is in Testing mode, so only listed test users can complete Google sign-in). [Docs](https://mcp.cygnixlabs.com/docs?utm_source=github&utm_medium=readme&utm_content=docs) · [Pricing](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=pricing#pricing) · [Support](https://mcp.cygnixlabs.com/support?utm_source=github&utm_medium=readme&utm_content=support) · [Privacy](https://mcp.cygnixlabs.com/privacy?utm_source=github&utm_medium=readme&utm_content=privacy) · [Free llms.txt generator](https://mcp.cygnixlabs.com/llms-txt-generator?utm_source=github&utm_medium=readme&utm_content=llms_generator)
+[![First page of the Cygnix sample audit report](docs/sample-report/sample-report-page1.png)](docs/sample-report/cygnix-sample-audit-skills-cygnixlabs-2026-12-14.pdf)
 
-This local package stays free, needs no key and works exactly as before.
+> 🎬 **Live demo video coming soon:** a real Claude and ChatGPT session connecting Cygnix, auditing a site and returning fixes.
 
+## How it works
 
-[![npm](https://img.shields.io/npm/v/cygnix-seo-mcp)](https://www.npmjs.com/package/cygnix-seo-mcp) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+1. **Connect** (about 30 s). Add one URL as a connector: `https://mcp.cygnixlabs.com/mcp`
+2. **Ask** in plain English: *"Audit my site and give me the top fixes."* · *"Why doesn't ChatGPT mention my business?"* · *"Fix my titles and meta descriptions."*
+3. **Paste the fixes.** Cygnix returns ready-to-paste titles, meta descriptions, JSON-LD schema, llms.txt and robots.txt, with where to paste them in WordPress, Shopify, Wix or plain HTML. Run `verify_fixes` afterwards for a before/after score.
 
-**5 no-API-key SEO tools** that work on *your* data: paste keywords, a Google Search Console export or your titles, and get clusters, intent, cannibalization fixes, CTR checks and content briefs. Everything is deterministic and runs locally. No accounts, no tracking, and no made-up search volumes.
+### Connect your assistant
+
+- **Claude** (claude.ai / Desktop): Customize → Connectors → + Add → Add custom connector → paste the URL → Sign in now, approve with your key. [Step-by-step](https://mcp.cygnixlabs.com/setup/claude?utm_source=github&utm_medium=readme&utm_content=setup_claude)
+- **ChatGPT** (developer mode): ChatGPT Plugins → + → Add custom MCP server → paste the URL, Authentication: OAuth → approve with your key. [Step-by-step](https://mcp.cygnixlabs.com/setup/chatgpt?utm_source=github&utm_medium=readme&utm_content=setup_chatgpt)
+- **Cursor**: one-click install and `mcp.json` snippet. [Step-by-step](https://mcp.cygnixlabs.com/setup/cursor?utm_source=github&utm_medium=readme&utm_content=setup_cursor)
+- **Cline**: `cline_mcp_settings.json` snippet. [Step-by-step](https://mcp.cygnixlabs.com/setup/cline?utm_source=github&utm_medium=readme&utm_content=setup_cline)
+- **Claude Code**: `claude mcp add --transport http cygnix-seo https://mcp.cygnixlabs.com/mcp --header "Authorization: Bearer cyg_live_YOUR_KEY"`
+
+Get your free key first at [mcp.cygnixlabs.com/#signup](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=install_step1#signup) (email only, no card). All setup guides: [mcp.cygnixlabs.com/setup](https://mcp.cygnixlabs.com/setup?utm_source=github&utm_medium=readme&utm_content=setup_all) (also as [Markdown](https://mcp.cygnixlabs.com/setup.md?utm_source=github&utm_medium=readme&utm_content=setup_md) for agents).
+
+### What the AI can do for you (44 hosted tools)
+
+- **Guided fixes:** `fix_top_issues` audits up to 10 pages plus robots.txt, sitemap and llms.txt, ranks the 5 biggest issues, and `verify_fixes` shows before/after.
+- **AI search (AEO):** ChatGPT / Claude / Perplexity readiness, AI crawler controls, Google AI Mode eligibility, llms.txt check and generator.
+- **On-page and technical SEO:** page audit, schema validation and generation, titles and meta, redirects, headers, robots.txt, sitemaps, Core Web Vitals.
+- **Search Console:** queries, quick wins, cannibalization, URL inspection (Google consent screen is still in Testing mode, so only listed test users can connect for now).
+- **Freelancers and agencies:** white-label PDF reports for clients (Agency plan).
+
+[Docs](https://mcp.cygnixlabs.com/docs?utm_source=github&utm_medium=readme&utm_content=docs) · [Support](https://mcp.cygnixlabs.com/support?utm_source=github&utm_medium=readme&utm_content=support) · [Privacy](https://mcp.cygnixlabs.com/privacy?utm_source=github&utm_medium=readme&utm_content=privacy) · [Free llms.txt generator](https://mcp.cygnixlabs.com/llms-txt-generator?utm_source=github&utm_medium=readme&utm_content=llms_generator)
+
+## Free local package (no key)
+
+This npm package stays free, needs no key and runs locally. It has **5 no-API-key SEO tools** that work on *your* data: paste keywords, a Google Search Console export or your titles, and get clusters, intent, cannibalization fixes, CTR checks and content briefs. Everything is deterministic and runs locally. No accounts, no tracking, and no made-up search volumes.
 
 Built by **[Cygnix Labs](https://cygnixlabs.com)**. Done-for-you SEO + AEO service: **[skills.cygnixlabs.com](https://skills.cygnixlabs.com/)**.
 
@@ -61,7 +71,7 @@ Built by **[Cygnix Labs](https://cygnixlabs.com)**. Done-for-you SEO + AEO servi
 |---|---|---|
 | Install | None. Paste a URL | `npx -y cygnix-seo-mcp` |
 | Works in | Claude, ChatGPT, Cursor, Claude Code, VS Code | Any stdio MCP client |
-| Tools | 41 hosted (guided fixes, AI-search / AEO readiness, llms.txt, on-page and technical SEO, Core Web Vitals, algorithm updates, Search Console tools, account tools, Agency white-label PDFs). Search Console connect rolling out. | 5 core |
+| Tools | 44 hosted (guided fixes, AI-search / AEO readiness, llms.txt, on-page and technical SEO, Core Web Vitals, algorithm updates, Search Console tools, account tools, Agency white-label PDFs). Search Console connect rolling out. | 5 core |
 | Live Search Console | Rolling out (Google consent is in Testing; only listed test users can connect) | – |
 | Price | Free forever: 50 tool calls a week, no card. Paid plans as shown on the [pricing page](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=compare_table#pricing): Starter $15/mo, Pro $39/mo, Agency $99/mo, with PayPal subscriptions. One-time top-ups ($5 / 500, $15 / 2,000, $39 / 6,000 calls, never expire) and a $19 Fix-5 Pack (top 5 fixes, re-audit, before/after report). | Free |
 
@@ -143,6 +153,25 @@ Action: Pick https://site.com/a as canonical target; merge/301 or de-optimize th
 **How to get that export:**
 - Prefer Looker Studio or the Search Console API, which can export query + page together.
 - In the Search Console UI, dimensions are one at a time ([Google’s filtering docs](https://support.google.com/webmasters/answer/17011165?hl=en); [export docs](https://support.google.com/webmasters/answer/7576553?hl=en)). Manual route for selected-query coverage (not a full site-wide export): open Performance → Search results → click one query to filter → switch the dimension to Pages → Export → add that exact query as a column on every row. Repeat for the queries you care about, keep date/search-type filters the same, and append the rows.
+
+## Pricing (hosted)
+
+Start free; upgrade only if you need more calls or white-label reports.
+
+| Plan | Price | Tool calls |
+|---|---|---|
+| Free | $0, forever | 50 / week |
+| Starter | $15/mo | 5,000 / month |
+| Pro | $39/mo | 25,000 / month |
+| Agency | $99/mo | 100,000 / month + white-label PDF reports |
+| Top-up 500 calls | $5 one-time | 500 calls, never expire, used after plan calls run out |
+| Top-up 2,000 calls | $15 one-time | 2,000 calls, never expire, used after plan calls run out |
+| Top-up 6,000 calls | $39 one-time | 6,000 calls, never expire, used after plan calls run out |
+| Fix-5 Pack | $19 one-time | Top 5 fixes, re-audit and a before/after report, one site |
+
+**Founding 100:** the first 100 paid subscribers keep their monthly price for as long as they stay subscribed. The live seat count is on the [pricing page](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=pricing_founding#pricing).
+
+**Founding 100:** the first 100 paid subscribers keep their monthly price for as long as they stay subscribed. The live seat count is on the [pricing page](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=pricing_founding#pricing).
 
 ## More Cygnix SEO tools
 
