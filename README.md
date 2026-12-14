@@ -8,16 +8,17 @@
 
 ## See what you get
 
-We ran Cygnix on our own service site, skills.cygnixlabs.com, on 14 Dec 2026. These are the real results:
+We ran Cygnix on our own service site, skills.cygnixlabs.com, on 14 Dec 2026. These are the real results, before and after we applied its fixes:
 
-| Check | Result |
-|---|---|
-| On-page SEO score (4 pages) | 85/100 |
-| AI-search (AEO) readiness | 98/100 |
-| llms.txt format | 85/100 |
-| AI crawlers (ChatGPT, Claude, Perplexity, Google, Bing) | All allowed |
-| Google AI Mode / AI Overviews | Likely eligible |
-| Top fixes found | Titles and meta descriptions too long on 4 of 4 pages, 6 images with no alt text, 8 llms.txt lines in the wrong format |
+| Check | Before | After fixes |
+|---|---|---|
+| On-page SEO score (average of 4 pages) | 85/100 | **100/100** |
+| Top issues fixed | – | **3 of 3** (titles, meta descriptions, llms.txt format) |
+| AI-search (AEO) readiness | 98/100 | not re-run |
+| AI crawlers (ChatGPT, Claude, Perplexity, Google, Bing) | All allowed | All allowed |
+| Google AI Mode / AI Overviews | Likely eligible | Likely eligible |
+
+We pasted the fixes Cygnix generated and ran `verify_fixes` the same day. Before: titles and meta descriptions too long on 4 of 4 pages, 6 images with no alt text, 8 llms.txt lines in the wrong format.
 
 **📄 [Open the full sample report (PDF)](docs/sample-report/cygnix-sample-audit-skills-cygnixlabs-2026-12-14.pdf)**: scores, plain-English fixes and ready-to-paste code.
 
