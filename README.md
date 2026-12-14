@@ -24,7 +24,11 @@ We pasted the fixes Cygnix generated and ran `verify_fixes` the same day. Before
 
 [![First page of the Cygnix sample audit report](docs/sample-report/sample-report-page1.png)](docs/sample-report/cygnix-sample-audit-skills-cygnixlabs-2026-12-14.pdf)
 
-> 🎬 **Live demo video coming soon:** a real Claude and ChatGPT session connecting Cygnix, auditing a site and returning fixes.
+### Watch it work
+
+[![Cygnix in Claude: connect, ask, get a score and fixes (65 s demo)](docs/media/cygnix-claude-demo-poster.jpg)](https://skills.cygnixlabs.com/assets/video/cygnix-claude-demo.mp4)
+
+**▶ [Claude demo (65 s)](https://skills.cygnixlabs.com/assets/video/cygnix-claude-demo.mp4)** · **▶ [ChatGPT demo (85 s)](https://skills.cygnixlabs.com/assets/video/cygnix-chatgpt-demo.mp4)**: real sessions recorded 14 Dec 2026, auditing skills.cygnixlabs.com and returning a score and fixes. More copy-paste prompts: [prompt library](https://skills.cygnixlabs.com/prompts.html).
 
 ## How it works
 
