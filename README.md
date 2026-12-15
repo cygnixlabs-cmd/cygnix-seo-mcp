@@ -51,7 +51,7 @@ Get your free key first at [mcp.cygnixlabs.com/#signup](https://mcp.cygnixlabs.c
 - **Guided fixes:** `fix_top_issues` audits up to 10 pages plus robots.txt, sitemap and llms.txt, ranks the 5 biggest issues, and `verify_fixes` shows before/after.
 - **AI search (AEO):** ChatGPT / Claude / Perplexity readiness, AI crawler controls, Google AI Mode eligibility, llms.txt check and generator.
 - **On-page and technical SEO:** page audit, schema validation and generation, titles and meta, redirects, headers, robots.txt, sitemaps, Core Web Vitals.
-- **Search Console:** queries, quick wins, cannibalization, URL inspection (Google consent screen is still in Testing mode, so only listed test users can connect for now).
+- **Search Console:** queries, quick wins, cannibalization, URL inspection (connect your Google account; until Google finishes verifying the app, Google may show an "unverified app" notice).
 - **Freelancers and agencies:** white-label PDF reports for clients (Agency plan).
 
 [Docs](https://mcp.cygnixlabs.com/docs?utm_source=github&utm_medium=readme&utm_content=docs) · [Support](https://mcp.cygnixlabs.com/support?utm_source=github&utm_medium=readme&utm_content=support) · [Privacy](https://mcp.cygnixlabs.com/privacy?utm_source=github&utm_medium=readme&utm_content=privacy) · [Free llms.txt generator](https://mcp.cygnixlabs.com/llms-txt-generator?utm_source=github&utm_medium=readme&utm_content=llms_generator)
@@ -77,7 +77,7 @@ Built by **[Cygnix Labs](https://cygnixlabs.com)**. Done-for-you SEO + AEO servi
 | Install | None. Paste a URL | `npx -y cygnix-seo-mcp` |
 | Works in | Claude, ChatGPT, Cursor, Claude Code, VS Code | Any stdio MCP client |
 | Tools | 44 hosted (guided fixes, AI-search / AEO readiness, llms.txt, on-page and technical SEO, Core Web Vitals, algorithm updates, Search Console tools, account tools, Agency white-label PDFs). Search Console connect rolling out. | 5 core |
-| Live Search Console | Rolling out (Google consent is in Testing; only listed test users can connect) | – |
+| Live Search Console | Connect your Google account (Google app verification pending) | – |
 | Price | Free forever: 50 tool calls a week, no card. Paid plans as shown on the [pricing page](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=compare_table#pricing): Starter $15/mo, Pro $39/mo, Agency $99/mo, with PayPal subscriptions. One-time top-ups ($5 / 500, $15 / 2,000, $39 / 6,000 calls, never expire) and a $19 Fix-5 Pack (top 5 fixes, re-audit, before/after report). | Free |
 
 On start the local server prints one line on **stderr** (never stdout, so the MCP protocol is unaffected) with the hosted URL and the free-key link. Hide it with `CYGNIX_QUIET=1`. Each local tool result ends with a short footer pointing at the same hosted URL and free-key link.
