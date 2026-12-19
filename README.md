@@ -2,6 +2,8 @@
 
 **Connect Cygnix to Claude or ChatGPT, ask in plain English, and get your site's score, the top fixes and ready-to-paste code.** Built for freelancers and brand owners who want to do their own SEO and AI-search (AEO) work without an agency or a Semrush seat.
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cygnixlabs-cmd-cygnix-seo-mcp-0c61dec8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cygnixlabs-cmd-cygnix-seo-mcp-0c61dec8)
+
 [![cygnixlabs-cmd/cygnix-seo-mcp MCP server](https://glama.ai/mcp/servers/cygnixlabs-cmd/cygnix-seo-mcp/badges/score.svg)](https://glama.ai/mcp/servers/cygnixlabs-cmd/cygnix-seo-mcp) [![npm](https://img.shields.io/npm/v/cygnix-seo-mcp)](https://www.npmjs.com/package/cygnix-seo-mcp) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **[→ Start free](https://mcp.cygnixlabs.com/?utm_source=github&utm_medium=readme&utm_content=hero_cta#signup)**: 50 tool calls a week, free forever, no card.
