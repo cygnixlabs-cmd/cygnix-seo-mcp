@@ -1,0 +1,11 @@
+# Files allowed in the cygnix-seo-mcp npm tarball (npm pack --dry-run --json).
+# This public package is the thin stdio client + 5 free local tools only.
+# CI fails if the tarball contains any path not listed here, or is missing one.
+LICENSE
+README.md
+dist/index.d.ts
+dist/index.js
+dist/tools.d.ts
+dist/tools.js
+package.json
+server.json
